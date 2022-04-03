@@ -1,0 +1,550 @@
+<!-- ## The html code of the form goes here -->
+<!-- ## This is included in the Index.html page using "include('Form')" function -->
+
+<form id="myForm" class="p-1" onsubmit="handleFormSubmit(this)">
+  <!-- Call JavaScript function "handleFormSubmit" -->
+
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-3">
+    <div class="col">
+      <div class="card bg-white">
+        <div class="col-md-4">
+          <img id="compPicture" src="https://drive.google.com/uc?export=view&id=1zTEkAGDdQb6tOOqCq7AxYnOiZvh2DW3b" class="card-img-top" alt="...">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h4 id='compName' class="card-title placeholder-glow text-primary"><span class="placeholder col-6"></span></h4>
+            <div id='compDay' class="stats mb-2 placeholder-glow">
+              <span class="placeholder col-3"></span></div>
+              <p id='compDescription' class="card-text placeholder-glow"><span class="placeholder col-7"></span>
+              <span class="placeholder col-3"></span>
+              <span class="placeholder col-6"></span>
+              <span class="placeholder col-8"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="text-primary">
+        <div class="card-body">
+          <div>
+            <label for="RecId">Personal code</span>
+            <input type="text" class="form-control" id="RecId" name="RecId" aria-describedby="codeHelp">
+            <div id="codeHelp" class="form-text mb-3 mt-0">Enter a personal code to load your profile and score sheet.</div>
+          </div>
+          <div class="mb-3" >
+            <button type='button' class='btn btn-secondary' id="btnLoad" onclick='loadData(this);'>Load your profile</button>
+            <button type="submit" class="btn btn-success" id="btnSubmit"  disabled>Submit your sends</button>
+            <input class="btn btn-outline-dark" type="reset" value="Reset" id='btnReset' onclick="resetForm(this);">  
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bg-light pt-0 pb-0 sticky-top " aria-label="user profile">
+    <div class="container-xxl d-flex align-items-md-top m-0 p-0">
+        
+        <div class="card text-white bg-primary col-9 h-100" >
+          <div class="card-body">
+            <h3 id="user_name" class="card-title text-black">Competitor</h3>
+            <p id="user_category" class="card-text"><strong>Team</strong><br>Category</p>
+          </div>
+          <div id="last_update" class="card-footer">Updated:</div>
+        </div>
+
+        <div class="card text-white text-center primary-dark col h-100">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent text-white"><h3><span id="meters_climbed" class="badge bg-white text-black">0</span></h3> Ewbank</li>
+            <li class="list-group-item bg-transparent text-white"><h3><span id="ewbank_combined" class="badge bg-white text-black">0</span></h3> meters</li>
+          </ul>        
+        </div>
+      
+    </div>
+  </nav>  
+
+
+
+  <div id="competitor">
+    <div class="mb-3" hidden>
+      <label for="name" class="form-label">Full Name</label>
+      <input type="text" class="form-control" id="name" name="name" disabled hidden>
+    </div>
+    <div class="mb-3" hidden>
+        <label for="category" class="form-label">Category</label>
+        <input type="text" class="form-control" id="category" name="category" disabled hidden>
+    </div>
+    <div class="mb-3" hidden>
+      <label for="team_name" class="form-label">Team name</label>
+      <input type="text" class="form-control" id="team_name" name="team_name" disabled hidden>
+    </div>
+    <div class="mb-3" hidden>
+      <label for="team_category" class="form-label">Team Category</label>
+      <input type="text" class="form-control" id="team_category" name="team_category" disabled hidden>
+    </div>
+  </div>
+
+  <div id="scores">
+    <h3 class="text-primary p-3">Your sends</h3>
+    <div class="accordion" id="accordionExample">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Playboy Area
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse " aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <div class="row mb-1 align-items-center">
+              <div class="col text-muted "></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb1" class="form-label">Playmate</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb1" name="pb1" step="1" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb2" class="form-label">Playmate Direct</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb2" name="pb2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">21</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb3" class="form-label">Playboy Variant</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb3" name="pb3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">28m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb4" class="form-label">Playboy</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb4" name="pb4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">17</span><span class="badge rounded-pill bg-light text-dark">28m</span><span class="badge rounded-pill trad">T</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb5" class="form-label">Hustler</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb5" name="pb5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">21</span><span class="badge rounded-pill bg-light text-dark">22m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb6" class="form-label">Penthouse</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb6" name="pb6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">28m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb7" class="form-label">Left edge</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb7" name="pb7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">16</span><span class="badge rounded-pill bg-light text-dark">28m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb8" class="form-label">Just Nuts</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb8" name="pb8" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">14</span><span class="badge rounded-pill bg-light text-dark">27m</span><span class="badge rounded-pill trad">T</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb9" class="form-label">Aerobics with Alan</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb9" name="pb9" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">15</span><span class="badge rounded-pill bg-light text-dark">19m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb10" class="form-label">Unknown</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb10" name="pb10" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">14</span><span class="badge rounded-pill bg-light text-dark">19m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb11" class="form-label">Black Slab</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb11" name="pb11" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill beginner">12</span><span class="badge rounded-pill bg-light text-dark">18m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb12" class="form-label">Player</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb12" name="pb12" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill beginner">12</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb13" class="form-label">Red Back</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb13" name="pb13" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">14</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb14" class="form-label">Caught in the Act</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb14" name="pb14" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">14</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb15" class="form-label">Paternity Test</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb15" name="pb15" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">13</span><span class="badge rounded-pill bg-light text-dark">14m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb16" class="form-label">First Date</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb16" name="pb16" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill beginner">10</span><span class="badge rounded-pill bg-light text-dark">14m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb17" class="form-label">Bumble Aye</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb17" name="pb17" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">17</span><span class="badge rounded-pill bg-light text-dark">12m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb18" class="form-label">Bumble Bee</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb18" name="pb18" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">16</span><span class="badge rounded-pill bg-light text-dark">12m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="pb19" class="form-label">Bumble Sea</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="pb19" name="pb19" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">13</span><span class="badge rounded-pill bg-light text-dark">13m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+            The Black Bay
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+             <div class="row mb-1 align-items-center">
+              <div class="col"></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb1" class="form-label">Shut 'em Down</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb1" name="bb1" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb2" class="form-label">Motherlode</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb2" name="bb2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb3" class="form-label">Turbodiesel Excavator</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb3" name="bb3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb4" class="form-label">Crazy Horse</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb4" name="bb4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb5" class="form-label">Aquaterra</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb5" name="bb5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">17m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb6" class="form-label">Vombatia</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb6" name="bb6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">24</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb7" class="form-label">Monday Weak</label>bb</div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb7" name="bb7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">24</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb8" class="form-label">The Ride of the Valkyries</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb8" name="bb8" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="bb9" class="form-label">Roar Pleasure</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="bb9" name="bb9" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">16</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+            Mull Up Buttress
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <div class="row mb-1 align-items-center">
+              <div class="col"></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub1" class="form-label">Frustration and Contempt</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub1" name="mub1" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">16</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub2" class="form-label">Mull Up</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub2" name="mub2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">21</span><span class="badge rounded-pill bg-light text-dark">23m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub3" class="form-label">The Perfidious Potoroo</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub3" name="mub3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub4" class="form-label">Land of The Orange Druggie (p1)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub4" name="mub4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub5" class="form-label">Dinosaur Killer</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub5" name="mub5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub6" class="form-label">Mortal Wombat</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub6" name="mub6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mub7" class="form-label">Sylvia</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mub7" name="mub7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">21</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+            Fuzzbucky Wall
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <div class="row mb-1 align-items-center">
+              <div class="col"></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb1" class="form-label">Equilibrium</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb1" name="fb1" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb2" class="form-label">The 2007 Love Handles Tour (p1)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb2" name="fb2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">35m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb3" class="form-label">Double Happiness</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb3" name="fb3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">35m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb4" class="form-label"><span class="badge rounded-pill trad">X</span> Thin Black Line</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb4" name="fb4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">16</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill trad">T</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb5" class="form-label">Triumph Of the Carrot</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb5" name="fb5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">23</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb6" class="form-label">Carrots For Rabbits</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb6" name="fb6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">23</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb7" class="form-label">Inside Out</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb7" name="fb7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb8" class="form-label">Carroterrorism</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb8" name="fb8" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">23</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb9" class="form-label">Luck of the Draw</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb9" name="fb9" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb10" class="form-label">The Wiz</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb10" name="fb10" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">25</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="fb11" class="form-label">Fuzz Bucky</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="fb11" name="fb11" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">26</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+            Main Wall
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <div class="row mb-1 align-items-center">
+              <div class="col"></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw1" class="form-label">Shield of Achilles (p1)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw1" name="mw1" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">23</span><span class="badge rounded-pill bg-light text-dark">32m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw2" class="form-label">Destination Unknown</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw2" name="mw2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">24</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw3" class="form-label">Barren Awakening</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw3" name="mw3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">25</span><span class="badge rounded-pill bg-light text-dark">35m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw4" class="form-label">Rage</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw4" name="mw4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">23</span><span class="badge rounded-pill bg-light text-dark">23m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw5" class="form-label">Outrage</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw5" name="mw5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">22</span><span class="badge rounded-pill bg-light text-dark">23m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw6" class="form-label">Usurper</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw6" name="mw6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">17</span><span class="badge rounded-pill bg-light text-dark">25m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw7" class="form-label">Sex, Cigarettes and Chardonnay (p1)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw7" name="mw7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw8" class="form-label">Sex, Cigarettes and Chardonnay (p2)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw8" name="mw8" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">19</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw9" class="form-label">Psychopath (p1)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw9" name="mw9" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw10" class="form-label">Psychopath (p2)</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw10" name="mw10" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">20</span><span class="badge rounded-pill bg-light text-dark">12m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw11" class="form-label">Adventure line</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw11" name="mw11" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">17</span><span class="badge rounded-pill bg-light text-dark">30m</span><span class="badge rounded-pill mixed">M</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="mw12" class="form-label">On Edge</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="mw12" name="mw12" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill intermediate">18</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSix">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+            Hangten Buttress
+          </button>
+        </h2>
+        <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <div class="row mb-1 align-items-center">
+              <div class="col"></div>
+              <div class="col-3 text-muted"><p class="row small text-center ps-0 ms-0"># of sends</p><div class="row"><p class="col small text-start pe-0 me-0">0</p><p class="col small text-center p-0 m-0">1</p><p class="col small text-end ps-0 ms-0">2</p></div></div>
+              <div class="col-3"></div>
+            </div>
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht1" class="form-label">Production Line</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht1" name="ht1" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">29</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>   
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht2" class="form-label">Cardio Funk</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht2" name="ht2" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">29</span><span class="badge rounded-pill bg-light text-dark">18m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht3" class="form-label">Sweet Pea</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht3" name="ht3" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">27</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht4" class="form-label">State of Discontent</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht4" name="ht4" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">28</span><span class="badge rounded-pill bg-light text-dark">19m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht5" class="form-label">Black Ambience</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht5" name="ht5" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">29</span><span class="badge rounded-pill bg-light text-dark">20m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht6" class="form-label">Animalistic Rage</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht6" name="ht6" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">29</span><span class="badge rounded-pill bg-light text-dark">18m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht7" class="form-label">Cranian Void</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht7" name="ht7" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill expert">27</span><span class="badge rounded-pill bg-light text-dark">16m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht8" class="form-label">Hang Ten</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht8" name="ht8" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill experianced">24</span><span class="badge rounded-pill bg-light text-dark">15m</span><span class="badge rounded-pill sport">S</span></span></div>
+            </div>            
+            <div class="row mb-1 align-items-center">
+              <div class="col"><label for="ht9" class="form-label">Crab</label></div>
+              <div class="col-3"><input type="range" onInput="handleFormSubmit(this.form);" class="form-range" id="ht9" name="ht9" step="1" placeholder="0" min="0" max="2"  disabled></div>
+              <div class="col-3"><span id="passwordHelpInline" class="form-text"><span class="badge rounded-pill beginner">10</span><span class="badge rounded-pill bg-light text-dark">8m</span><span class="badge rounded-pill trad">T</span></span></div>
+            </div>            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<!--
+<div class="row text-center py-3 mt-3">
+  <div class="col-12 mx-auto">
+    <button type="button" class="btn btn-primary w-auto me-1 mb-0">Primary</button>  
+    <button type="button" class="btn btn-secondary w-auto me-1 mb-0">Secondary</button>
+    <button type="button" class="btn btn-info w-auto me-1 mb-0">Info</button>
+    <button type="button" class="btn btn-success w-auto me-1 mb-0">Success</button>
+    <button type="button" class="btn btn-warning w-auto me-1 mb-0">Warning</button>
+    <button type="button" class="btn btn-danger w-auto me-1 mb-0">Danger</button>
+    <button type="button" class="btn btn-light w-auto me-1 mb-0">Light</button>
+    <button type="button" class="btn btn-dark w-auto me-1 mb-0">Dark</button>
+    <button type="button" class="btn btn-white w-auto me-1 mb-0">White</button>
+  </div>
+</div>
+-->
+  
+
+</form>
